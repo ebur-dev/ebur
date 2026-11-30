@@ -32,6 +32,11 @@ DefaultDirName={sd}\ebur
 UsePreviousAppDir=yes
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
+; Off: Inno Setup's RedirectionGuard (6.7+) passes to the programs Setup
+; starts, so Ebur opened from "Start Ebur" could not follow the junctions
+; `ebur link` makes ("untrusted mount point"). It guards elevated setups
+; against junction tricks; this one never runs elevated.
+RedirectionGuard=no
 OutputDir={#OutDir}
 OutputBaseFilename=ebur-setup-{#AppVersion}
 SetupIconFile=ebur.ico
