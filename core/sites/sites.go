@@ -26,6 +26,9 @@ type Site struct {
 	// Target is set for a linked site (`ebur link`): the project's real
 	// folder outside www\, which Dir points to through a junction.
 	Target string `json:"target,omitempty"`
+	// SubApps are folders directly in DocRoot that are separate PHP apps
+	// with their own front controller (see SubApps).
+	SubApps []string `json:"sub_apps,omitempty"`
 }
 
 // A folder name must be a valid DNS label to become a host name.
@@ -78,10 +81,43 @@ func Scan(www, tld string) (sites []Site, skipped []Skipped, err error) {
 			skipped = append(skipped, Skipped{e.Name(), "folder name is not a valid host name: use letters, digits and dashes"})
 			continue
 		}
-		sites = append(sites, Site{Name: name, Host: name + "." + tld, Dir: dir, DocRoot: DocRoot(dir), Target: target})
+		root := DocRoot(dir)
+		sites = append(sites, Site{Name: name, Host: name + "." + tld, Dir: dir, DocRoot: root, Target: target, SubApps: SubApps(root)})
 	}
 	sort.Slice(sites, func(i, j int) bool { return sites[i].Name < sites[j].Name })
 	return sites, skipped, nil
+}
+
+// subAppRe limits sub-app folder names to ones that are safe, unquoted,
+// in an nginx location.
+var subAppRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
+
+// SubApps lists the folders directly in docRoot that are separate PHP apps:
+// an index.php next to a composer.json, such as an app's beta\ rewrite kept
+// beside the old one. Addresses under /<folder>/ that are not files then go
+// to that folder's index.php, as its router expects, instead of the site's.
+// Folders like WordPress's wp-admin (no composer.json) are not sub-apps.
+func SubApps(docRoot string) []string {
+	entries, err := os.ReadDir(docRoot)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, e := range entries {
+		n := e.Name()
+		if !e.IsDir() || !subAppRe.MatchString(n) || strings.EqualFold(n, "vendor") || strings.EqualFold(n, "node_modules") {
+			continue
+		}
+		if isFile(filepath.Join(docRoot, n, "index.php")) && isFile(filepath.Join(docRoot, n, "composer.json")) {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func isFile(p string) bool {
+	fi, err := os.Stat(p)
+	return err == nil && fi.Mode().IsRegular()
 }
 
 // DocRoot picks public\ (Laravel, Symfony 4+), web\ (older Symfony,

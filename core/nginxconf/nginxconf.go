@@ -82,6 +82,17 @@ func (c Config) tlsFor(host string) string {
 		c.TLSListen, q(pair.Cert), q(pair.Key))
 }
 
+// subAppLocations sends addresses under each sub-app folder that are not
+// files to that folder's index.php (sites.SubApps). The PHP location is a
+// regex, so it still handles /<sub>/index.php itself.
+func subAppLocations(s sites.Site) string {
+	var b strings.Builder
+	for _, sub := range s.SubApps {
+		fmt.Fprintf(&b, "\n        location /%s/ {\n            try_files $uri $uri/ /%s/index.php?$query_string;\n        }\n", sub, sub)
+	}
+	return b.String()
+}
+
 // Render returns the full nginx.conf.
 func Render(c Config) string {
 	var b strings.Builder
@@ -155,7 +166,7 @@ http {
         location / {
             try_files $uri $uri/ /index.php?$query_string;
         }
-
+%s
         location ~ \.php$ {
             try_files $uri =404;
             include %s;
@@ -167,7 +178,7 @@ http {
 
         location ~ /\.(?!well-known) { deny all; }
     }
-`, c.Listen, tls, s.Host, q(s.DocRoot), params, c.upstreamFor(s))
+`, c.Listen, tls, s.Host, q(s.DocRoot), subAppLocations(s), params, c.upstreamFor(s))
 	}
 	for _, sh := range c.Shares {
 		auth := ""
@@ -192,7 +203,7 @@ http {
         location / {
             try_files $uri $uri/ /index.php?$query_string;
         }
-
+%s
         location ~ \.php$ {
             try_files $uri =404;
             include %s;
@@ -209,7 +220,7 @@ http {
 
         location ~ /\.(?!well-known) { deny all; }
     }
-`, sh.Site.Name, sh.Listen, q(sh.Site.DocRoot), auth, params, c.upstreamFor(sh.Site))
+`, sh.Site.Name, sh.Listen, q(sh.Site.DocRoot), auth, subAppLocations(sh.Site), params, c.upstreamFor(sh.Site))
 	}
 	for _, p := range c.Proxies {
 		fmt.Fprintf(&b, `

@@ -175,3 +175,20 @@ func TestRenderTLS(t *testing.T) {
 		t.Error("unbalanced braces")
 	}
 }
+
+func TestRenderSubApps(t *testing.T) {
+	site := sites.Site{Name: "dsg", Host: "dsg.test", DocRoot: `C:\www\dsg`, SubApps: []string{"beta"}}
+	out := Render(Config{
+		NginxDir: `C:\ebur\bin\nginx`, LogDir: `C:\ebur\logs`, TempDir: `C:\ebur\tmp`, PIDFile: `C:\ebur\nginx.pid`,
+		Listen: "127.0.0.1:80", Sites: []sites.Site{site},
+		Shares: []ShareServer{{Site: site, Listen: "127.0.0.1:8180"}},
+		Pools:  []php.Pool{{Version: "8.4.28", BasePort: 9100, Size: 2}},
+	})
+	want := "location /beta/ {\n            try_files $uri $uri/ /beta/index.php?$query_string;\n        }"
+	if n := strings.Count(out, want); n != 2 { // the site and its share
+		t.Fatalf("sub-app location appears %d times:\n%s", n, out)
+	}
+	if strings.Count(out, "{") != strings.Count(out, "}") {
+		t.Error("unbalanced braces")
+	}
+}

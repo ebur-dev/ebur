@@ -45,3 +45,27 @@ func TestScanMissingWWW(t *testing.T) {
 		t.Fatal(s, sk, err)
 	}
 }
+
+func TestSubApps(t *testing.T) {
+	root := t.TempDir()
+	mk := func(rel string) {
+		p := filepath.Join(root, rel)
+		os.MkdirAll(filepath.Dir(p), 0o755)
+		os.WriteFile(p, []byte("x"), 0o644)
+	}
+	mk("index.php")
+	mk("beta/index.php") // a separate app: its own router and composer.json
+	mk("beta/composer.json")
+	mk("wp-admin/index.php") // part of the site, not an app of its own
+	mk("vendor/composer.json")
+	mk("vendor/index.php")
+	mk("has space/index.php")
+	mk("has space/composer.json")
+	got := SubApps(root)
+	if len(got) != 1 || got[0] != "beta" {
+		t.Fatalf("SubApps = %v, want [beta]", got)
+	}
+	if SubApps(filepath.Join(root, "missing")) != nil {
+		t.Fatal("a missing folder has sub-apps")
+	}
+}

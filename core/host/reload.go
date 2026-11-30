@@ -144,12 +144,12 @@ func (h *Host) Reload() (ReloadResult, error) {
 
 // siteSignature changes whenever something that affects how sites are
 // served changes: folders in www\, their document root, and their
-// .ebur and composer.json files (PHP-04).
+// .ebur and composer.json files (PHP-04), and their sub-apps.
 func siteSignature(root paths.Root, tld string) string {
 	found, skipped, _ := sites.Scan(root.WWW(), tld)
 	var b strings.Builder
 	for _, s := range found {
-		fmt.Fprintf(&b, "%s|%s", s.Name, s.DocRoot)
+		fmt.Fprintf(&b, "%s|%s|%s", s.Name, s.DocRoot, strings.Join(s.SubApps, ","))
 		for _, f := range []string{project.FileName, "composer.json"} {
 			if fi, err := os.Stat(filepath.Join(s.Dir, f)); err == nil {
 				fmt.Fprintf(&b, "|%s:%d:%d", f, fi.Size(), fi.ModTime().UnixNano())
