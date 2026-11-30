@@ -60,8 +60,16 @@ func Scan(www, tld string) (sites []Site, skipped []Skipped, err error) {
 				continue
 			}
 			target, _ = os.Readlink(dir)
-			if fi, err := os.Stat(dir); err != nil || !fi.IsDir() {
+			fi, err := os.Stat(dir)
+			switch {
+			case err == nil && fi.IsDir():
+			case err == nil, errors.Is(err, fs.ErrNotExist):
 				skipped = append(skipped, Skipped{e.Name(), fmt.Sprintf("linked project folder %s is missing; run `ebur unlink %s` or restore the folder", target, e.Name())})
+				continue
+			default:
+				// The folder may be there but unreadable to this program, e.g.
+				// when security software restricts a new, unsigned build.
+				skipped = append(skipped, Skipped{e.Name(), fmt.Sprintf("cannot open linked project folder %s: %v (security software may be blocking Ebur from it)", target, err)})
 				continue
 			}
 		}
