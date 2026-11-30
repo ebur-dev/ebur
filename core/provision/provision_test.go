@@ -37,7 +37,7 @@ func TestSeriesAndPaths(t *testing.T) {
 
 func TestMyIni(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "etc", "my.ini")
-	if err := writeMyIni(p, `C:\Users\Jane Doe\ebur\data\mariadb\12.3`, 3307); err != nil {
+	if err := writeMyIni(p, `C:\Users\Jane Doe\ebur\data\mariadb\12.3`, 3307, "127.0.0.1"); err != nil {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(p)
@@ -141,5 +141,27 @@ func TestOldVCRuntime(t *testing.T) {
 	}
 	if _, _, ok := oldVCRuntime("PHP Warning: Unable to load dynamic library 'foo'"); ok {
 		t.Fatal("matched an unrelated warning")
+	}
+}
+
+func TestBindAddress(t *testing.T) {
+	saved := ipv6Loopback
+	defer func() { ipv6Loopback = saved }()
+	ipv6Loopback = func() bool { return true }
+	for _, c := range []struct{ since, version, want string }{
+		{"8.0.13", "8.4.13.1", "127.0.0.1,::1"},
+		{"8.0.13", "8.0.13", "127.0.0.1,::1"},
+		{"8.0.13", "8.0.12", "127.0.0.1"},
+		{"8.0.13", "5.7.44", "127.0.0.1"},
+		{"10.11", "12.3.1", "127.0.0.1,::1"},
+		{"10.11", "10.6.21", "127.0.0.1"},
+	} {
+		if got := bindAddress(c.since, c.version); got != c.want {
+			t.Errorf("bindAddress(%s, %s) = %s, want %s", c.since, c.version, got, c.want)
+		}
+	}
+	ipv6Loopback = func() bool { return false }
+	if got := bindAddress("8.0.13", "8.4.13.1"); got != "127.0.0.1" {
+		t.Errorf("without IPv6: %s", got)
 	}
 }
