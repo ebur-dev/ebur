@@ -51,6 +51,9 @@ VersionInfoDescription=Ebur setup
 [Tasks]
 Name: "startatsignin"; Description: "Open Ebur when I sign in to Windows, so sites are ready after a restart"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
+; Listed only when the PC's runtime is missing or too old for PHP (see
+; VCRuntimeTooOld). Downloaded from Microsoft; Windows asks for permission.
+Name: "vcredist"; Description: "Update the Microsoft Visual C++ runtime, which PHP needs (downloads about 25 MB from Microsoft; Windows will ask for permission)"; Check: VCRuntimeTooOld
 
 [Registry]
 ; SVC-06. The same entry as Settings > Startup and `ebur startup signin`
@@ -95,6 +98,86 @@ Type: filesandordirs; Name: "{app}\templates"
 Type: files; Name: "{app}\ebur.json"
 
 [Code]
+// PHP refuses to start with a Visual C++ runtime older than the one it was
+// built with (PHP 8.5 Windows builds link 14.44). Raise this when the
+// catalog's newest PHP needs more; Ebur's setup also names the version
+// PHP asks for (core/provision).
+const
+  VCNeedMajor = 14;
+  VCNeedMinor = 44;
+  VCRedistURL = 'https://aka.ms/vs/17/release/vc_redist.x64.exe';
+
+var
+  DownloadPage: TDownloadWizardPage;
+
+function VCRuntimeTooOld: Boolean;
+var
+  MS, LS: Cardinal;
+begin
+  // {sys} is the 64-bit System32 because the installer runs in 64-bit mode.
+  if not GetVersionNumbers(ExpandConstant('{sys}\vcruntime140.dll'), MS, LS) then
+    Result := True
+  else
+    Result := ((MS shr 16) < VCNeedMajor) or
+      (((MS shr 16) = VCNeedMajor) and ((MS and $FFFF) < VCNeedMinor));
+end;
+
+procedure InitializeWizard;
+begin
+  DownloadPage := CreateDownloadPage(SetupMessage(msgWizardPreparing),
+    'Downloading the Microsoft Visual C++ runtime...', nil);
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if (CurPageID = wpReady) and WizardIsTaskSelected('vcredist') then begin
+    DownloadPage.Clear;
+    // No pinned hash: Microsoft replaces this file with each runtime update.
+    // It comes over HTTPS from Microsoft and is signed by Microsoft.
+    DownloadPage.Add(VCRedistURL, 'vc_redist.x64.exe', '');
+    DownloadPage.Show;
+    try
+      try
+        DownloadPage.Download;
+      except
+        // Not fatal: Ebur installs, and its setup explains what to install.
+        SuppressibleMsgBox('The Visual C++ runtime could not be downloaded (' +
+          GetExceptionMessage + '). Ebur will still install; get the runtime from ' +
+          VCRedistURL + ' before setting up PHP.', mbError, MB_OK, IDOK);
+      end;
+    finally
+      DownloadPage.Hide;
+    end;
+  end;
+end;
+
+procedure InstallVCRuntime;
+var
+  Exe: String;
+  Code: Integer;
+begin
+  Exe := ExpandConstant('{tmp}\vc_redist.x64.exe');
+  if not FileExists(Exe) then
+    Exit;
+  WizardForm.StatusLabel.Caption := 'Installing the Microsoft Visual C++ runtime...';
+  // 'runas': the runtime installs for the whole PC, so it needs permission,
+  // although Ebur itself does not. 1638: a newer one is already there;
+  // 3010: installed, takes full effect after a restart.
+  if not ShellExec('runas', Exe, '/install /quiet /norestart', '', SW_HIDE,
+      ewWaitUntilTerminated, Code) or
+     ((Code <> 0) and (Code <> 1638) and (Code <> 3010)) then
+    SuppressibleMsgBox('The Visual C++ runtime was not installed (code ' + IntToStr(Code) +
+      '). PHP needs it: install it from ' + VCRedistURL + ', then use Try again in Ebur.',
+      mbError, MB_OK, IDOK);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    InstallVCRuntime;
+end;
+
 // Stop a running Ebur before files are replaced on an upgrade.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var

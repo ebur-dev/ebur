@@ -132,3 +132,14 @@ func TestPHPMissingBinary(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 }
+
+func TestOldVCRuntime(t *testing.T) {
+	out := `PHP Warning:  'C:\WINDOWS\SYSTEM32\VCRUNTIME140.dll' 14.32 is not compatible with this PHP build linked with 14.44 in Unknown on line 0`
+	need, have, ok := oldVCRuntime(out)
+	if !ok || need != "14.44" || have != "14.32" {
+		t.Fatalf("need %q have %q ok %v", need, have, ok)
+	}
+	if _, _, ok := oldVCRuntime("PHP Warning: Unable to load dynamic library 'foo'"); ok {
+		t.Fatal("matched an unrelated warning")
+	}
+}

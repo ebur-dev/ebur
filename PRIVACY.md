@@ -25,6 +25,10 @@ server you connect to can see your IP address and the file you asked for.
 - **Runtimes** (PHP, Nginx, MariaDB, MySQL, Node.js, Composer, Redis, Mailpit
   and similar) are downloaded from the official upstream hosts listed in the
   runtime manifest. Ebur checks each file's SHA-256 before using it.
+- **The Microsoft Visual C++ runtime**, only if the installer finds yours
+  missing or too old for PHP and you leave that option ticked. It is
+  downloaded from Microsoft (`aka.ms`) and installed by Microsoft's own
+  installer.
 - **The runtime manifest** is a public file fetched about once a day from this
   project's GitHub Releases, and its Ed25519 signature is verified. Ebur does
   not report which versions you have installed. To turn this check off, set

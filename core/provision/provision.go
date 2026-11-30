@@ -18,6 +18,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/ebur-dev/ebur/core/config"
@@ -88,7 +89,10 @@ func preparePHP(ctx context.Context, root paths.Root, dir, version string, say f
 		if err != nil {
 			var ee *exec.ExitError
 			if errors.As(err, &ee) && uint32(ee.ExitCode()) == statusDLLNotFound {
-				return rep, fmt.Errorf("PHP %s needs the Microsoft Visual C++ Redistributable (x64), which is not installed. Install it from https://aka.ms/vs/17/release/vc_redist.x64.exe, then run this again", version)
+				return rep, fmt.Errorf("PHP %s needs the Microsoft Visual C++ Redistributable (x64), which is not installed. Install it from %s, then run this again", version, vcRedistURL)
+			}
+			if need, have, ok := oldVCRuntime(out); ok {
+				return rep, fmt.Errorf("PHP %s needs Microsoft Visual C++ runtime %s or newer, but this PC has %s. Install the latest Redistributable (x64) from %s, then run this again", version, need, have, vcRedistURL)
 			}
 			return rep, fmt.Errorf("%s does not run: %v: %s", exe, err, lastLines(out, 3))
 		}
@@ -108,6 +112,23 @@ func preparePHP(ctx context.Context, root paths.Root, dir, version string, say f
 // statusDLLNotFound (0xC0000135) is the exit code when Windows cannot load
 // a program's DLLs, e.g. a PHP build whose Visual C++ runtime is missing.
 const statusDLLNotFound = 0xC0000135
+
+const vcRedistURL = "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+
+// oldVCRuntimeRe matches PHP's startup warning when the installed Visual C++
+// runtime is older than the one PHP was built with, e.g.
+// "'C:\WINDOWS\SYSTEM32\VCRUNTIME140.dll' 14.32 is not compatible with this
+// PHP build linked with 14.44".
+var oldVCRuntimeRe = regexp.MustCompile(`(?i)vcruntime140\.dll'?\s+([0-9.]+)\s+is not compatible with this PHP build linked with\s+([0-9.]+)`)
+
+// oldVCRuntime reports the runtime version PHP needs and the one it found.
+func oldVCRuntime(out string) (need, have string, ok bool) {
+	m := oldVCRuntimeRe.FindStringSubmatch(out)
+	if m == nil {
+		return "", "", false
+	}
+	return m[2], m[1], true
+}
 
 // Series returns "12.3" for "12.3.4": data folders are shared by patch
 // releases of one series, so a patch update keeps the databases.
