@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-24T00:00:00Z",
+  "generated": "2026-12-11T21:58:41Z",
   "runtimes": {
     "adminer": [
       {
@@ -24,22 +24,22 @@
     ],
     "cloudflared": [
       {
-        "version": "2026.11.1",
-        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.1/cloudflared-windows-amd64.exe",
-        "sha256": "341deda3db5ec498a0482254d6c38c0b7cf01a30c37bb5dd95d2216d08955e35",
+        "version": "2026.11.2",
+        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-windows-amd64.exe",
+        "sha256": "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
         "file": "cloudflared.exe",
         "arch": "x64",
-        "notes": "TOOL-04 share links (quick tunnels); sha256 from the GitHub release digest; newer than the 14-day rule because it fixes VULN-187395 and lets quick tunnels fall back to HTTP/2"
+        "notes": "TOOL-04 share links (quick tunnels); sha256 from the GitHub release digest (manifest bot)"
       }
     ],
     "composer": [
       {
-        "version": "2.11.3",
-        "url": "https://getcomposer.org/download/2.11.3/composer.phar",
-        "sha256": "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec",
+        "version": "2.11.4",
+        "url": "https://getcomposer.org/download/2.11.4/composer.phar",
+        "sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
         "file": "composer.phar",
         "arch": "x64",
-        "notes": "PHP-07; sha256 from getcomposer.org; 2.11.3 fixes GHSA-374h-4mh9-7rpm (arbitrary code execution)"
+        "notes": "PHP-07; sha256 from getcomposer.org (manifest bot)"
       }
     ],
     "mailpit": [
@@ -110,30 +110,30 @@
     ],
     "node": [
       {
-        "version": "26.13.1",
-        "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip",
-        "sha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
-        "root": "node-v26.13.1-win-x64",
+        "version": "26.15.0",
+        "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip",
+        "sha256": "879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53",
+        "root": "node-v26.15.0-win-x64",
         "arch": "x64",
-        "notes": "LTS (Lithium), security release 2026-11-10; sha256 from SHASUMS256.txt",
+        "notes": "LTS (Lithium); sha256 from SHASUMS256.txt (manifest bot)",
         "eol": "2029-04-30"
       },
       {
-        "version": "24.22.3",
-        "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip",
-        "sha256": "e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f",
-        "root": "node-v24.22.3-win-x64",
+        "version": "24.24.0",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+        "sha256": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc",
+        "root": "node-v24.24.0-win-x64",
         "arch": "x64",
-        "notes": "LTS (Krypton), security release 2026-11-10; sha256 from SHASUMS256.txt",
+        "notes": "LTS (Krypton); sha256 from SHASUMS256.txt (manifest bot)",
         "eol": "2028-04-30"
       },
       {
-        "version": "22.23.5",
-        "url": "https://nodejs.org/dist/v22.23.5/node-v22.23.5-win-x64.zip",
-        "sha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
-        "root": "node-v22.23.5-win-x64",
+        "version": "22.24.0",
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+        "sha256": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+        "root": "node-v22.24.0-win-x64",
         "arch": "x64",
-        "notes": "LTS (Jod), security release 2026-11-11; sha256 from SHASUMS256.txt",
+        "notes": "LTS (Jod); sha256 from SHASUMS256.txt (manifest bot)",
         "eol": "2027-04-30"
       },
       {
@@ -265,12 +265,12 @@
     ],
     "redis": [
       {
-        "version": "8.10.3",
-        "url": "https://github.com/redis-windows/redis-windows/releases/download/8.10.3/Redis-8.10.3-Windows-x64-msys2.zip",
-        "sha256": "af16df340525b431e9ec8dabfd625d5e7a233f82805b5418819904ea909c447f",
-        "root": "Redis-8.10.3-Windows-x64-msys2",
+        "version": "8.12.2",
+        "url": "https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-msys2.zip",
+        "sha256": "885bbe7c561448d65b7330a74b173a215a9003ef6299eaf765d6e0f9f775c16a",
+        "root": "Redis-8.12.2-Windows-x64-msys2",
         "arch": "x64",
-        "notes": "SVC-05; MSYS2 build by the redis-windows project's GitHub Actions from the official Redis source; sha256 from the GitHub release digest; 8.10.3 is a Redis security release"
+        "notes": "SVC-05; MSYS2 build by the redis-windows project; sha256 from the GitHub release digest (manifest bot)"
       }
     ]
   }
