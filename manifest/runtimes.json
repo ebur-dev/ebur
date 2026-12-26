@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated": "2026-11-24T00:00:00Z",
+  "generated": "2026-12-26T11:41:17Z",
   "runtimes": {
     "adminer": [
       {
-        "version": "6.3.1",
-        "url": "https://github.com/vrana/adminer/releases/download/v6.3.1/adminer-6.3.1.php",
-        "sha256": "a9aed04e4e68c4e46283804a69ee70cad4fbf23203b46470b760868b2fd9bd76",
+        "version": "6.3.4",
+        "url": "https://github.com/vrana/adminer/releases/download/v6.3.4/adminer-6.3.4.php",
+        "sha256": "97c850d110c9b3207ccdea5f83c6314f2e4faacff2607e9d9d143ac89a826b70",
         "file": "index.php",
         "arch": "x64",
-        "notes": "single PHP file, all database drivers; sha256 from the GitHub release digest"
+        "notes": "TOOL-01; sha256 from the GitHub release digest (manifest bot)"
       }
     ],
     "cacert": [
@@ -24,31 +24,31 @@
     ],
     "cloudflared": [
       {
-        "version": "2026.11.1",
-        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.1/cloudflared-windows-amd64.exe",
-        "sha256": "341deda3db5ec498a0482254d6c38c0b7cf01a30c37bb5dd95d2216d08955e35",
+        "version": "2026.12.0",
+        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-windows-amd64.exe",
+        "sha256": "d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba",
         "file": "cloudflared.exe",
         "arch": "x64",
-        "notes": "TOOL-04 share links (quick tunnels); sha256 from the GitHub release digest; newer than the 14-day rule because it fixes VULN-187395 and lets quick tunnels fall back to HTTP/2"
+        "notes": "TOOL-04 share links (quick tunnels); sha256 from the GitHub release digest (manifest bot)"
       }
     ],
     "composer": [
       {
-        "version": "2.11.3",
-        "url": "https://getcomposer.org/download/2.11.3/composer.phar",
-        "sha256": "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec",
+        "version": "2.11.4",
+        "url": "https://getcomposer.org/download/2.11.4/composer.phar",
+        "sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
         "file": "composer.phar",
         "arch": "x64",
-        "notes": "PHP-07; sha256 from getcomposer.org; 2.11.3 fixes GHSA-374h-4mh9-7rpm (arbitrary code execution)"
+        "notes": "PHP-07; sha256 from getcomposer.org (manifest bot)"
       }
     ],
     "mailpit": [
       {
-        "version": "1.34.0",
-        "url": "https://github.com/axllent/mailpit/releases/download/v1.34.0/mailpit-windows-amd64.zip",
-        "sha256": "8f080d41374bf22686606374a0a483c8563c1bf29ae078179792392ff8c911d7",
+        "version": "1.35.1",
+        "url": "https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-windows-amd64.zip",
+        "sha256": "9d2c3cff5066130b4ec441a6d4e8bc53bc291ad9eaaab640ae120f912d708d27",
         "arch": "x64",
-        "notes": "TOOL-03 mail capture; sha256 from the GitHub release digest; 1.34.0 fixes GHSA-v887-64wg-qqc9 (SMTP crash)"
+        "notes": "TOOL-03 mail capture; sha256 from the GitHub release digest (manifest bot)"
       }
     ],
     "mariadb": [
@@ -110,30 +110,30 @@
     ],
     "node": [
       {
-        "version": "26.13.1",
-        "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip",
-        "sha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
-        "root": "node-v26.13.1-win-x64",
+        "version": "26.15.0",
+        "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip",
+        "sha256": "879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53",
+        "root": "node-v26.15.0-win-x64",
         "arch": "x64",
-        "notes": "LTS (Lithium), security release 2026-11-10; sha256 from SHASUMS256.txt",
+        "notes": "LTS (Lithium); sha256 from SHASUMS256.txt (manifest bot)",
         "eol": "2029-04-30"
       },
       {
-        "version": "24.22.3",
-        "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip",
-        "sha256": "e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f",
-        "root": "node-v24.22.3-win-x64",
+        "version": "24.24.0",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+        "sha256": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc",
+        "root": "node-v24.24.0-win-x64",
         "arch": "x64",
-        "notes": "LTS (Krypton), security release 2026-11-10; sha256 from SHASUMS256.txt",
+        "notes": "LTS (Krypton); sha256 from SHASUMS256.txt (manifest bot)",
         "eol": "2028-04-30"
       },
       {
-        "version": "22.23.5",
-        "url": "https://nodejs.org/dist/v22.23.5/node-v22.23.5-win-x64.zip",
-        "sha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
-        "root": "node-v22.23.5-win-x64",
+        "version": "22.24.0",
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+        "sha256": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+        "root": "node-v22.24.0-win-x64",
         "arch": "x64",
-        "notes": "LTS (Jod), security release 2026-11-11; sha256 from SHASUMS256.txt",
+        "notes": "LTS (Jod); sha256 from SHASUMS256.txt (manifest bot)",
         "eol": "2027-04-30"
       },
       {
@@ -148,43 +148,43 @@
     ],
     "php": [
       {
-        "version": "8.6.0",
-        "url": "https://windows.php.net/downloads/releases/php-8.6.0-nts-Win32-vs18-x64.zip",
-        "sha256": "d4783fffe1f4ab072600daff1622a7a2df936957a787a338c59e3dbd4d846d98",
+        "version": "8.6.1",
+        "url": "https://downloads.php.net/~windows/releases/php-8.6.1-nts-Win32-vs18-x64.zip",
+        "sha256": "48dc7691fd204713785e348f1556abf799524ef53694d5b237de388342dbe397",
         "arch": "x64",
-        "notes": "nts-vs18",
+        "notes": "vs18-x64; sha256 from releases.json (manifest bot)",
         "eol": "2030-12-31"
       },
       {
-        "version": "8.5.13",
-        "url": "https://windows.php.net/downloads/releases/php-8.5.13-nts-Win32-vs17-x64.zip",
-        "sha256": "4ae6c72bc0ca4f6b8f3e9b107874bae0135699f3aabe6c26a1f6103d040eea97",
+        "version": "8.5.14",
+        "url": "https://downloads.php.net/~windows/releases/php-8.5.14-nts-Win32-vs17-x64.zip",
+        "sha256": "4cebe0d74f4945e2713062466d5d7cd32c50868ea38bc5606fe95360d582d8ae",
         "arch": "x64",
-        "notes": "nts-vs17",
+        "notes": "vs17-x64; sha256 from releases.json (manifest bot)",
         "eol": "2029-12-31"
       },
       {
-        "version": "8.4.28",
-        "url": "https://windows.php.net/downloads/releases/php-8.4.28-nts-Win32-vs17-x64.zip",
-        "sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
+        "version": "8.4.29",
+        "url": "https://downloads.php.net/~windows/releases/php-8.4.29-nts-Win32-vs17-x64.zip",
+        "sha256": "ed349675f2a8d34dd19867285465ee594e24157c4969c1fe7538366892f0eaa6",
         "arch": "x64",
-        "notes": "nts-vs17",
+        "notes": "vs17-x64; sha256 from releases.json (manifest bot)",
         "eol": "2028-12-31"
       },
       {
-        "version": "8.3.37",
-        "url": "https://windows.php.net/downloads/releases/php-8.3.37-nts-Win32-vs16-x64.zip",
-        "sha256": "38808a798485e1c0938dfcce7e942131415fc6c7834f83a5a85a4c4edb5539d6",
+        "version": "8.3.38",
+        "url": "https://downloads.php.net/~windows/releases/php-8.3.38-nts-Win32-vs16-x64.zip",
+        "sha256": "609140c75d5a7af995ab350be3f5a0013940b9c36bfb5d7396ce11c94a50ca03",
         "arch": "x64",
-        "notes": "nts-vs16",
+        "notes": "vs16-x64; sha256 from releases.json (manifest bot)",
         "eol": "2027-12-31"
       },
       {
-        "version": "8.2.36",
-        "url": "https://windows.php.net/downloads/releases/php-8.2.36-nts-Win32-vs16-x64.zip",
-        "sha256": "0b541b7e9db3c55b9324f3f1f30f084a340657d1b57ca4f7a3acaca6b2e8a799",
+        "version": "8.2.37",
+        "url": "https://downloads.php.net/~windows/releases/php-8.2.37-nts-Win32-vs16-x64.zip",
+        "sha256": "bd1a97d7330c7d4561a20cd632b8b52241570d63e191015451549062f724d4e7",
         "arch": "x64",
-        "notes": "nts-vs16",
+        "notes": "vs16-x64; sha256 from releases.json (manifest bot)",
         "eol": "2026-12-31"
       },
       {
@@ -265,12 +265,12 @@
     ],
     "redis": [
       {
-        "version": "8.10.3",
-        "url": "https://github.com/redis-windows/redis-windows/releases/download/8.10.3/Redis-8.10.3-Windows-x64-msys2.zip",
-        "sha256": "af16df340525b431e9ec8dabfd625d5e7a233f82805b5418819904ea909c447f",
-        "root": "Redis-8.10.3-Windows-x64-msys2",
+        "version": "8.12.2",
+        "url": "https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-msys2.zip",
+        "sha256": "885bbe7c561448d65b7330a74b173a215a9003ef6299eaf765d6e0f9f775c16a",
+        "root": "Redis-8.12.2-Windows-x64-msys2",
         "arch": "x64",
-        "notes": "SVC-05; MSYS2 build by the redis-windows project's GitHub Actions from the official Redis source; sha256 from the GitHub release digest; 8.10.3 is a Redis security release"
+        "notes": "SVC-05; MSYS2 build by the redis-windows project; sha256 from the GitHub release digest (manifest bot)"
       }
     ]
   }
